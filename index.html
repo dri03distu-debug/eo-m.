@@ -8,9 +8,7 @@
 <title>Tra cứu tài liệu</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -76,59 +74,60 @@ input {
   background: none;
   font-size: 15px;
 }
+
+#message {
+  color: red;
+  margin-top: 12px;
+}
 </style>
 </head>
 
 <body>
 
-<!-- TRANG 1 -->
 <section id="page1" class="page active">
-  <img
-    src="IMG_3726.PNG"
-    class="sample"
-    alt="Trang 1"
-  >
+  <img src="IMG_3726.PNG" class="sample" alt="Trang 1">
   <button class="next" onclick="showPage(2)">
     Tiếp tục
   </button>
 </section>
 
-<!-- TRANG 2 -->
 <section id="page2" class="page">
-  <img
-    src="IMG_3727.PNG"
-    class="sample"
-    alt="Trang 2"
-  >
+  <img src="IMG_3727.PNG" class="sample" alt="Trang 2">
 
-  <h3>Vui lòng nhập ngày sinh</h3>
+  <h3>Vui lòng nhập thông tin</h3>
+
+  <input
+    type="text"
+    id="fullname"
+    placeholder="Nhập tên"
+    autocomplete="off"
+  >
 
   <input
     type="date"
     id="birthdate"
-    required
   >
 
   <button class="next" onclick="openPDF()">
-    Xác nhận
+    CHECK
   </button>
+
+  <p id="message"></p>
 
   <button class="back" onclick="showPage(1)">
     Quay lại
   </button>
 </section>
 
-<!-- TRANG 3 -->
 <section id="page3" class="page">
   <h3>Tài liệu PDF</h3>
 
-  <iframe
-    class="pdf"
-    src="TRINH%20VAN%20QUAN.pdf"
+  <iframe class="pdf"
+    src="TA%20THANH%20TRUNG.pdf"
     title="Tài liệu PDF">
   </iframe>
 
-  <a href="TRINH%20VAN%20QUAN.pdf" target="_blank">
+  <a href="TA%20THANH%20TRUNG.pdf" target="_blank">
     Mở PDF trong cửa sổ mới
   </a>
 
@@ -150,14 +149,20 @@ function showPage(number) {
 }
 
 function openPDF() {
+  const name = document.getElementById('fullname')
+    .value.trim().toUpperCase();
+
   const date = document.getElementById('birthdate').value;
 
-  if (!date) {
-    alert('Vui lòng nhập ngày sinh!');
-    return;
-  }
+  const message = document.getElementById('message');
 
-  showPage(3);
+  if (name === 'TA THANH TRUNG' &&
+      date === '1997-08-18') {
+    message.textContent = '';
+    showPage(3);
+  } else {
+    message.textContent = 'Thông tin không chính xác. Vui lòng kiểm tra lại!';
+  }
 }
 </script>
 
